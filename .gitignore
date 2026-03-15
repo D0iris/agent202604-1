@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv312/
+venv/
+env/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local datasets / artifacts
+dataset/
+dataset_v2/
+offline_outputs/
+logs/
+tmp/
+cache/
+
+# Model caches / weights
+hf_models/
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Build / notebooks
+dist/
+build/
+.ipynb_checkpoints/

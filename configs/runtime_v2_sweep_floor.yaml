@@ -1,0 +1,96 @@
+video:
+  source: "0"
+  source_id: sweep_floor_cam
+  frame_width: 1280
+  frame_height: 720
+  playback_fps: 15
+  record_fps: 15
+  queue_size: 4
+  recorder_queue_size: 128
+
+audio:
+  source_mode: microphone
+  sample_rate: 16000
+  channels: 1
+  chunk_ms: 500
+  queue_size: 32
+  recorder_queue_size: 128
+  transcript_mode: local_whisper
+  whisper_model: tiny
+  whisper_device: auto
+  language: zh-CN
+
+detector:
+  enabled: true
+  model_name: yolo11s-seg.pt
+  device: cpu
+  conf_threshold: 0.35
+  iou_threshold: 0.45
+
+hand:
+  enabled: true
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+perception:
+  detector_fps: 4.0
+  hand_fps: 6.0
+
+task:
+  id: sweep_floor
+
+rules:
+  focus_missing_window_ms: 5000
+  hand_missing_window_ms: 3500
+  narration_sparse_window_ms: 15000
+  drift_window_ms: 7000
+
+quality:
+  quality_check_fps: 5.0
+  queue_size: 8
+  audio_queue_size: 16
+  state_queue_size: 8
+  window_ms: 2000
+  recovery_window_ms: 1000
+
+guidance:
+  quality_cooldown_ms: 8000
+  task_cooldown_ms: 10000
+  narration_cooldown_ms: 15000
+
+runtime:
+  duration_sec: 0
+  assessment_queue_size: 16
+  event_queue_size: 32
+  feedback_queue_size: 16
+  llm_queue_size: 8
+  assessment_interval_ms: 1000
+  event_ttl_ms: 8000
+  event_dedupe_window_ms: 4000
+
+metrics:
+  interval_sec: 2.0
+
+llm:
+  enabled: true
+  mode: llm
+  provider: deepseek
+  model: deepseek-chat
+  api_key_env: DEEPSEEK_API_KEY
+  base_url: https://api.deepseek.com/chat/completions
+  timeout_sec: 4.0
+  max_tokens: 120
+  use_mock_on_failure: true
+
+storage:
+  dataset_root: dataset_v2
+  session_prefix: runtime_v2_sweep_floor
+
+preview:
+  enabled: true
+  refresh_fps: 8
+  queue_size: 1
+  frame_queue_size: 1
+  feedback_queue_size: 8
+  window_name: runtime_v2 sweep floor preview

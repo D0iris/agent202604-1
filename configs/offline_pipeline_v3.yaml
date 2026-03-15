@@ -1,0 +1,97 @@
+task:
+  id: pick_cup
+
+storage:
+  dataset_root: dataset_v2
+
+replay:
+  semantic_fps: 3.0
+  action_fps: 12.0
+  semantic_window_ms: 2400.0
+  semantic_stride_ms: 1200.0
+  save_keyframes: true
+
+grounding:
+  backend_priority: ["grounded_sam2", "grounding_dino", "yolo_fallback"]
+  conf_threshold: 0.25
+  text_threshold: 0.25
+  min_lock_confidence: 0.55
+  temporal_window: 6
+  model_id: ""
+  local_model_dir: ""
+  device: auto
+  max_background_objects: 8
+  phrase_templates: ["{target}", "{target} object", "hand holding {target}"]
+
+segmentation:
+  backend_priority: ["grounded_sam2", "sam2"]
+  min_track_length: 2
+  reconnect_gap: 4
+  use_mask_propagation: true
+  model_id: ""
+  local_model_dir: ""
+  device: auto
+  multimask_output: false
+
+hands_contact:
+  near_threshold_px: 160.0
+  touch_threshold_px: 80.0
+  grasp_overlap_threshold: 0.08
+
+motion_actions:
+  min_segment_ms: 300.0
+  move_threshold_px: 18.0
+  lift_threshold_px: 12.0
+  acceleration_threshold_px: 8.0
+  height_change_threshold_px: 10.0
+  iou_drop_threshold: 0.35
+
+retrieval:
+  backend: mock_internvideo
+  clip_window_ms: 2400.0
+  clip_stride_ms: 1200.0
+  top_k: 3
+  api_base_url: ""
+  api_key_env: ""
+  model_name: ""
+
+semantic:
+  qwen_backend: mock_qwen_vl
+  internvl_backend: mock_internvl
+  enable_qwen_vl: false
+  enable_internvl: false
+  qwen_model: ""
+  qwen_base_url: ""
+  qwen_api_key_env: "QWEN_VL_API_KEY"
+  qwen_timeout_sec: 30.0
+  qwen_max_tokens: 300
+  qwen_use_mock_on_failure: true
+  internvl_model: ""
+  internvl_base_url: ""
+  internvl_api_key_env: "INTERNVL_API_KEY"
+  internvl_timeout_sec: 30.0
+  internvl_max_tokens: 300
+  internvl_use_mock_on_failure: true
+
+quality:
+  sharpness_low_threshold: 80.0
+  sharpness_recover_threshold: 120.0
+  persistent_window_size: 12
+  persistent_ratio_threshold: 0.65
+  focus_shift_recover_frames: 2
+  target_impact_ratio_threshold: 0.35
+  review_focus_shift_ratio: 0.25
+  reject_target_lock_ratio: 0.25
+
+detector:
+  enabled: true
+  model_name: yolo11s-seg.pt
+  device: cpu
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+hand:
+  enabled: true
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5

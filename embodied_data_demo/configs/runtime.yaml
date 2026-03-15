@@ -1,0 +1,87 @@
+camera_index: 0
+camera_id: cam_front
+frame_width: 1280
+frame_height: 720
+model_name: yolo11s-seg.pt
+conf_threshold: 0.35
+iou_threshold: 0.45
+use_mps_if_available: true
+show_fps: true
+video_fps: 30.0
+buffer_maxsize: 2
+enable_frame_drop: true
+metrics_overlay: true
+report_interval_sec: 2.0
+artificial_inference_delay_ms: 0.0
+enable_tracking: true
+tracker_type: bytetrack
+track_conf_threshold: 0.45
+track_low_threshold: 0.1
+new_track_threshold: 0.45
+track_buffer: 30
+match_threshold: 0.8
+fuse_score: true
+tracker_frame_rate: 30
+relink_gap_frames: 8
+track_persistence: 36
+min_track_length: 3
+bbox_smoothing: 0.4
+enable_dataset_writer: true
+dataset_root: dataset
+save_video: true
+save_frames_jsonl: true
+save_tracks_jsonl: true
+enable_object_state: true
+enable_event_parser: true
+event_history_size: 30
+min_event_duration_frames: 3
+exit_absence_frames: 3
+approach_distance_threshold: 120.0
+contact_iou_threshold: 0.1
+contact_center_distance_threshold: 60.0
+enable_pick_place_rules: true
+enable_utterances: true
+utterance_input_mode: manual
+utterance_mock_file: null
+utterance_language: zh-CN
+utterance_speaker: user
+enable_utterance_writer: true
+enable_relations: true
+enable_actions: true
+enable_reasoning: true
+reasoning_mode: llm
+llm_provider: deepseek
+llm_model: deepseek-chat
+reasoning_window_ms: 3000.0
+alignment_time_window_ms: 5000.0
+action_overlap_threshold_ms: 120.0
+event_overlap_threshold_ms: 120.0
+enable_hand_pose: true
+hand_max_num_hands: 2
+hand_min_detection_confidence: 0.45
+hand_min_tracking_confidence: 0.45
+hand_handedness_stability_threshold: 0.8
+hand_contact_near_threshold_px: 100.0
+hand_contact_probable_threshold_px: 55.0
+hand_contact_sustained_frames: 4
+guided_motion_threshold_px: 24.0
+guided_event_persistence_frames: 4
+guided_stabilization_window: 5
+guided_relocated_threshold_px: 70.0
+mock_utterances:
+  - speaker: user
+    start_time_ms: 1000.0
+    end_time_ms: 2200.0
+    raw_text: 拿起杯子，为后续倒水做准备。
+    asr_text: 拿起杯子，为后续倒水做准备。
+    language: zh
+event_stabilization:
+  enable: true
+  enter_min_persist_frames: 3
+  exit_min_missing_frames: 4
+  contact_min_frames: 2
+  separate_min_frames: 2
+  id_switch_merge_window_frames: 5
+  id_switch_center_distance_px: 80
+  id_switch_iou_threshold: 0.3
+  suppress_flicker_events: true

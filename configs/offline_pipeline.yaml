@@ -1,0 +1,36 @@
+replay:
+  sample_fps: 6.0
+  blur_threshold: 80.0
+  motion_threshold_px: 20.0
+  contact_near_threshold_px: 180.0
+  contact_touch_threshold_px: 90.0
+  min_segment_duration_ms: 300.0
+
+task:
+  id: pick_cup
+
+alignment:
+  frame_window_ms: 1500.0
+  segment_window_ms: 5000.0
+
+detector:
+  enabled: true
+  model_name: yolo11s-seg.pt
+  device: cpu
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+hand:
+  enabled: true
+  max_num_hands: 2
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+
+llm:
+  enabled: true
+  provider: deepseek
+  model: deepseek-chat
+  api_key_env: DEEPSEEK_API_KEY
+  base_url: https://api.deepseek.com/chat/completions
+  timeout_sec: 20.0
+  max_tokens: 180

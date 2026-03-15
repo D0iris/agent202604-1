@@ -1,0 +1,2 @@
+"""Offline annotation pipeline placeholders."""
+
